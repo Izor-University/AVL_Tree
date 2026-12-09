@@ -13,19 +13,19 @@ enum class GuiAction {
 };
 
 template <class T>
-T ReadGuiValue(const MyString fields[]) {
+T ReadGuiValue(const std::string fields[]) {
     T value{};
     DecodeValue(fields[0], value);
     return value;
 }
 
 template <>
-inline MyString ReadGuiValue<MyString>(const MyString fields[]) {
+inline std::string ReadGuiValue<std::string>(const std::string fields[]) {
     return fields[0];
 }
 
 template <>
-inline Student ReadGuiValue<Student>(const MyString fields[]) {
+inline Student ReadGuiValue<Student>(const std::string fields[]) {
     int id, date;
     DecodeValue(fields[0], id);
     DecodeValue(fields[1], date);
@@ -33,7 +33,7 @@ inline Student ReadGuiValue<Student>(const MyString fields[]) {
 }
 
 template <>
-inline Teacher ReadGuiValue<Teacher>(const MyString fields[]) {
+inline Teacher ReadGuiValue<Teacher>(const std::string fields[]) {
     int id, date;
     DecodeValue(fields[0], id);
     DecodeValue(fields[1], date);
@@ -41,22 +41,22 @@ inline Teacher ReadGuiValue<Teacher>(const MyString fields[]) {
 }
 
 template <class T>
-void WriteGuiValue(StringOutput& out, const T& value) {
+void WriteGuiValue(std::ostringstream& out, const T& value) {
     out << value;
 }
 
-inline void WriteGuiValue(StringOutput& out, const Student& value) {
+inline void WriteGuiValue(std::ostringstream& out, const Student& value) {
     out << "ID=" << value.GetID() << " " << value.GetLastName() << " " << value.GetFirstName()
         << " " << value.GetMiddleName() << ", " << value.GetBirthDate() << ", " << value.GetGroup();
 }
 
-inline void WriteGuiValue(StringOutput& out, const Teacher& value) {
+inline void WriteGuiValue(std::ostringstream& out, const Teacher& value) {
     out << "ID=" << value.GetID() << " " << value.GetLastName() << " " << value.GetFirstName()
         << " " << value.GetMiddleName() << ", " << value.GetBirthDate() << ", " << value.GetDepartment();
 }
 
 template <class T>
-void WriteGuiValues(StringOutput& out, const DynamicArray<T>& values) {
+void WriteGuiValues(std::ostringstream& out, const DynamicArray<T>& values) {
     if (values.Empty()) {
         out << "(пусто)\r\n";
     }
@@ -67,12 +67,12 @@ void WriteGuiValues(StringOutput& out, const DynamicArray<T>& values) {
 }
 
 template <class T>
-void CallGuiFunction(StringOutput&, const MyString[]) {
+void CallGuiFunction(std::ostringstream&, const std::string[]) {
     throw std::invalid_argument("Вызов доступен только для типа «Функция»");
 }
 
 template <>
-inline void CallGuiFunction<FunctionValue>(StringOutput& out, const MyString fields[]) {
+inline void CallGuiFunction<FunctionValue>(std::ostringstream& out, const std::string fields[]) {
     FunctionValue value = ReadGuiValue<FunctionValue>(fields);
     int argument;
     DecodeValue(fields[1], argument);
@@ -86,8 +86,8 @@ private:
     Set<T> sets[2];
 
 public:
-    MyString Execute(int collection, GuiAction action, TraversalOrder order,
-                     const MyString fields[], const MyString& savedText) {
+    std::string Execute(int collection, GuiAction action, TraversalOrder order,
+                     const std::string fields[], const std::string& savedText) {
         if (collection < 0 || collection > 3) {
             throw std::invalid_argument("Invalid collection");
         }
@@ -97,7 +97,7 @@ public:
         AVLTree<T>& otherTree = trees[1 - index];
         Set<T>& set = sets[index];
         Set<T>& otherSet = sets[1 - index];
-        StringOutput out;
+        std::ostringstream out;
 
         switch (action) {
         case GuiAction::Add: {
@@ -213,7 +213,7 @@ public:
             CallGuiFunction<T>(out, fields);
             break;
         }
-        return out.GetText();
+        return out.str();
     }
 };
 

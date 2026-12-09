@@ -104,5 +104,5 @@ TEST(SetTests, UnionKeepsFirstValueForEquivalentKeys) {
     right.Add(second);
     Set<Student> result = left.Union(right);
     ASSERT_EQ(result.Size(), 1u);
-    EXPECT_TRUE(result.Get(0).GetGroup() == MyString("A"));
+    EXPECT_TRUE(result.Get(0).GetGroup() == std::string("A"));
 }

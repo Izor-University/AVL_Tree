@@ -85,13 +85,13 @@ void RunMenu() {
             } else if (command == 11) {
                 std::cout << tree.Serialize() << '\n';
             } else if (command == 12) {
-                MyString text = ReadLine(std::cin >> std::ws);
+                std::string text = ReadLine(std::cin >> std::ws);
                 tree = AVLTree<T, Compare>::Deserialize(text);
             } else if (command == 13) {
                 std::cout << tree.SerializeTraversal(ReadTraversalOrder()) << '\n';
             } else if (command == 14) {
                 TraversalOrder order = ReadTraversalOrder();
-                MyString text = ReadLine(std::cin >> std::ws);
+                std::string text = ReadLine(std::cin >> std::ws);
                 tree = AVLTree<T, Compare>::DeserializeTraversal(text, order);
             } else if (command == 15) {
                 useSecondTree = !useSecondTree;
@@ -138,7 +138,7 @@ void RunMenu() {
             } else if (command == 33) {
                 std::cout << set.Serialize() << '\n';
             } else if (command == 34) {
-                MyString text = ReadLine(std::cin >> std::ws);
+                std::string text = ReadLine(std::cin >> std::ws);
                 set = Set<T, Compare>::Deserialize(text);
             } else if (command == 35) {
                 int target, count, minimum, maximum;

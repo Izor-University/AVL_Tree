@@ -1,7 +1,7 @@
 #ifndef PERSON_HPP
 #define PERSON_HPP
 
-#include "MyString.hpp"
+#include <string>
 #include "Serialization.hpp"
 #include <stdexcept>
 
@@ -22,20 +22,20 @@ inline bool IsValidDate(int date) {
 class Person {
 protected:
     int id;
-    MyString firstName;
-    MyString middleName;
-    MyString lastName;
+    std::string firstName;
+    std::string middleName;
+    std::string lastName;
     int birthDate;
 
 public:
     Person() : id(0), birthDate(20000101) {}
-    Person(int id, const MyString& first, const MyString& middle, const MyString& last, int date)
+    Person(int id, const std::string& first, const std::string& middle, const std::string& last, int date)
         : id(id), firstName(first), middleName(middle), lastName(last), birthDate(date) {
         Validate();
     }
     virtual ~Person() = default;
     void Validate() const {
-        if (id < 0 || firstName.IsEmpty() || lastName.IsEmpty() || !IsValidDate(birthDate)) {
+        if (id < 0 || firstName.empty() || lastName.empty() || !IsValidDate(birthDate)) {
             throw std::invalid_argument("Invalid person ID, name or birth date");
         }
     }
@@ -45,13 +45,13 @@ public:
     int GetBirthDate() const {
         return birthDate;
     }
-    const MyString& GetFirstName() const {
+    const std::string& GetFirstName() const {
         return firstName;
     }
-    const MyString& GetMiddleName() const {
+    const std::string& GetMiddleName() const {
         return middleName;
     }
-    const MyString& GetLastName() const {
+    const std::string& GetLastName() const {
         return lastName;
     }
     bool operator<(const Person& other) const {
@@ -66,33 +66,33 @@ public:
 
 class Student : public Person {
 private:
-    MyString group;
+    std::string group;
 
 public:
     Student() = default;
-    Student(int id, const MyString& first, const MyString& middle, const MyString& last, int date,
-            const MyString& group)
+    Student(int id, const std::string& first, const std::string& middle, const std::string& last, int date,
+            const std::string& group)
         : Person(id, first, middle, last, date), group(group) {}
-    const MyString& GetGroup() const {
+    const std::string& GetGroup() const {
         return group;
     }
 };
 
 class Teacher : public Person {
 private:
-    MyString department;
+    std::string department;
 
 public:
     Teacher() = default;
-    Teacher(int id, const MyString& first, const MyString& middle, const MyString& last, int date,
-            const MyString& department)
+    Teacher(int id, const std::string& first, const std::string& middle, const std::string& last, int date,
+            const std::string& department)
         : Person(id, first, middle, last, date), department(department) {}
-    const MyString& GetDepartment() const {
+    const std::string& GetDepartment() const {
         return department;
     }
 };
 
-inline void WritePerson(std::ostream& out, const Person& person, const MyString& extra) {
+inline void WritePerson(std::ostream& out, const Person& person, const std::string& extra) {
     person.Validate();
     out << person.GetID() << ' ' << person.GetBirthDate() << ' ';
     WriteValue(out, person.GetFirstName());
@@ -100,8 +100,8 @@ inline void WritePerson(std::ostream& out, const Person& person, const MyString&
     WriteValue(out, person.GetLastName());
     WriteValue(out, extra);
 }
-inline void ReadPerson(std::istream& in, int& id, int& date, MyString& first, MyString& middle,
-                       MyString& last, MyString& extra) {
+inline void ReadPerson(std::istream& in, int& id, int& date, std::string& first, std::string& middle,
+                       std::string& last, std::string& extra) {
     if (!(in >> id >> date)) {
         throw std::invalid_argument("Invalid person data");
     }
@@ -116,7 +116,7 @@ inline std::ostream& operator<<(std::ostream& out, const Student& student) {
 }
 inline std::istream& operator>>(std::istream& in, Student& student) {
     int id, date;
-    MyString first, middle, last, group;
+    std::string first, middle, last, group;
     ReadPerson(in, id, date, first, middle, last, group);
     student = Student(id, first, middle, last, date, group);
     return in;
@@ -127,7 +127,7 @@ inline std::ostream& operator<<(std::ostream& out, const Teacher& teacher) {
 }
 inline std::istream& operator>>(std::istream& in, Teacher& teacher) {
     int id, date;
-    MyString first, middle, last, department;
+    std::string first, middle, last, department;
     ReadPerson(in, id, date, first, middle, last, department);
     teacher = Teacher(id, first, middle, last, date, department);
     return in;

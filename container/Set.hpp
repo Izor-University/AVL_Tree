@@ -118,10 +118,10 @@ public:
     U Reduce(U initial, F function) const {
         return tree.Reduce(initial, function);
     }
-    MyString Serialize() const {
+    std::string Serialize() const {
         return tree.Serialize();
     }
-    static Set Deserialize(const MyString& text, Compare compare = Compare()) {
+    static Set Deserialize(const std::string& text, Compare compare = Compare()) {
         Set result(compare);
         result.tree = AVLTree<T, Compare>::Deserialize(text, compare);
         return result;

@@ -6,7 +6,7 @@
 #include "ICollection.hpp"
 #include "IEnumerable.hpp"
 #include "MyStack.hpp"
-#include "MyString.hpp"
+#include <string>
 #include "Serialization.hpp"
 #include <iomanip>
 #include <limits>
@@ -159,10 +159,10 @@ public:
     AVLTree<T, Compare> Merged(const AVLTree<T, Compare>& other) const;
 
     // --- Сохранение и операторы ---
-    MyString Serialize() const;
-    static AVLTree<T, Compare> Deserialize(const MyString& text, Compare compare = Compare());
-    MyString SerializeTraversal(TraversalOrder order) const;
-    static AVLTree<T, Compare> DeserializeTraversal(const MyString& text, TraversalOrder order,
+    std::string Serialize() const;
+    static AVLTree<T, Compare> Deserialize(const std::string& text, Compare compare = Compare());
+    std::string SerializeTraversal(TraversalOrder order) const;
+    static AVLTree<T, Compare> DeserializeTraversal(const std::string& text, TraversalOrder order,
                                                     Compare compare = Compare());
     bool operator==(const AVLTree<T, Compare>& other) const;
     bool operator!=(const AVLTree<T, Compare>& other) const;

@@ -19,7 +19,7 @@ int main() {
         RunMenu<Complex>();
         break;
     case 4:
-        RunMenu<MyString>();
+        RunMenu<std::string>();
         break;
     case 5:
         RunMenu<FunctionValue>();

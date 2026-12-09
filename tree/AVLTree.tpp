@@ -459,13 +459,14 @@ void AVLTree<T, Compare>::WriteNode(std::ostream& out, const Node* node) {
         out << "# ";
         return;
     }
-    StringOutput value;
+    std::ostringstream value;
+    value.imbue(std::locale::classic());
     value << std::setprecision(std::numeric_limits<double>::max_digits10) << node->value;
     if (!value) {
         throw std::runtime_error("Cannot serialize value");
     }
     out << "N ";
-    WriteValue(out, value.GetText());
+    WriteValue(out, value.str());
     WriteNode(out, node->left.get());
     WriteNode(out, node->right.get());
 }
@@ -484,7 +485,7 @@ AVLTree<T, Compare>::ReadNode(std::istream& in, const Compare& compare, const T*
     if (marker != 'N' || depth > 64) {
         throw std::invalid_argument("Invalid node or tree depth");
     }
-    MyString encoded = ReadValue(in);
+    std::string encoded = ReadValue(in);
     T value{};
     DecodeValue(encoded, value);
     compare(value, value);
@@ -504,16 +505,18 @@ AVLTree<T, Compare>::ReadNode(std::istream& in, const Compare& compare, const T*
 }
 
 template <class T, class Compare>
-MyString AVLTree<T, Compare>::Serialize() const {
-    StringOutput out;
+std::string AVLTree<T, Compare>::Serialize() const {
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
     WriteNode(out, root.get());
-    return out.GetText();
+    return out.str();
 }
 
 template <class T, class Compare>
-AVLTree<T, Compare> AVLTree<T, Compare>::Deserialize(const MyString& text, Compare compare) {
+AVLTree<T, Compare> AVLTree<T, Compare>::Deserialize(const std::string& text, Compare compare) {
     AVLTree<T, Compare> result(compare);
-    StringInput in(text);
+    std::istringstream in(text);
+    in.imbue(std::locale::classic());
     result.root = ReadNode(in, result.compare, nullptr, nullptr, result.size, 1);
     in >> std::ws;
     if (!in.eof()) {
@@ -532,13 +535,14 @@ void AVLTree<T, Compare>::WriteOrderedNode(std::ostream& out, const Node* node, 
     out << "{ ";
     for (int i = 0; i < 3; ++i) {
         if (steps[i] == 'K') {
-            StringOutput value;
+            std::ostringstream value;
+            value.imbue(std::locale::classic());
             value << std::setprecision(std::numeric_limits<double>::max_digits10) << node->value;
             if (!value) {
                 throw std::runtime_error("Cannot serialize value");
             }
             out << "N ";
-            WriteValue(out, value.GetText());
+            WriteValue(out, value.str());
         } else if (steps[i] == 'L') {
             WriteOrderedNode(out, node->left.get(), steps);
         } else {
@@ -568,7 +572,7 @@ AVLTree<T, Compare>::ReadOrderedNode(std::istream& in, const char* steps, std::s
             if (!(in >> marker) || marker != 'N') {
                 throw std::invalid_argument("Expected node value");
             }
-            MyString encoded = ReadValue(in);
+            std::string encoded = ReadValue(in);
             DecodeValue(encoded, value);
         } else if (steps[i] == 'L') {
             left = ReadOrderedNode(in, steps, count, depth + 1);
@@ -606,18 +610,20 @@ void AVLTree<T, Compare>::CheckOrder(const Node* node, const Compare& compare, c
 }
 
 template <class T, class Compare>
-MyString AVLTree<T, Compare>::SerializeTraversal(TraversalOrder order) const {
-    StringOutput out;
+std::string AVLTree<T, Compare>::SerializeTraversal(TraversalOrder order) const {
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
     out << "BT1 " << static_cast<int>(order) << ' ';
     WriteOrderedNode(out, root.get(), GetSteps(order));
-    return out.GetText();
+    return out.str();
 }
 
 template <class T, class Compare>
-AVLTree<T, Compare> AVLTree<T, Compare>::DeserializeTraversal(const MyString& text, TraversalOrder order,
+AVLTree<T, Compare> AVLTree<T, Compare>::DeserializeTraversal(const std::string& text, TraversalOrder order,
                                                               Compare compare) {
     const char* steps = GetSteps(order);
-    StringInput in(text);
+    std::istringstream in(text);
+    in.imbue(std::locale::classic());
     char first, second;
     int version, storedOrder;
     if (!(in >> first >> second >> version >> storedOrder) || first != 'B' || second != 'T' || version != 1 ||

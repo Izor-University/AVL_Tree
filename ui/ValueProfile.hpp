@@ -91,23 +91,23 @@ struct ValueProfile<Complex> {
 };
 
 template <>
-struct ValueProfile<MyString> {
-    static MyString Read() {
+struct ValueProfile<std::string> {
+    static std::string Read() {
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Text (whole line): ";
         return ReadLine(std::cin);
     }
-    static MyString Map(MyString value) {
-        value.Append('!');
+    static std::string Map(std::string value) {
+        value.push_back('!');
         return value;
     }
-    static bool Where(const MyString& value) {
-        return !value.IsEmpty();
+    static bool Where(const std::string& value) {
+        return !value.empty();
     }
-    static MyString Generate(int value) {
-        StringOutput out;
+    static std::string Generate(int value) {
+        std::ostringstream out;
         out << "item " << value;
-        return out.GetText();
+        return out.str();
     }
     static void CallFunction() {
         std::cout << "Available only for functions\n";
@@ -145,8 +145,8 @@ struct ValueProfile<FunctionValue> {
     }
 };
 
-inline void ReadPersonInput(int& id, int& date, MyString& first, MyString& middle, MyString& last,
-                            MyString& extra) {
+inline void ReadPersonInput(int& id, int& date, std::string& first, std::string& middle, std::string& last,
+                            std::string& extra) {
     std::cout << "ID and date of birth (YYYYMMDD): ";
     if (!(std::cin >> id >> date)) {
         throw std::invalid_argument("Expected ID and date");
@@ -166,13 +166,13 @@ template <>
 struct ValueProfile<Student> {
     static Student Read() {
         int id, date;
-        MyString first, middle, last, group;
+        std::string first, middle, last, group;
         ReadPersonInput(id, date, first, middle, last, group);
         return Student(id, first, middle, last, date, group);
     }
     static Student Map(const Student& value) {
         return Student(value.GetID(), value.GetFirstName(), value.GetMiddleName(), value.GetLastName(),
-                       value.GetBirthDate(), value.GetGroup() + MyString("!"));
+                       value.GetBirthDate(), value.GetGroup() + std::string("!"));
     }
     static bool Where(const Student& value) {
         return value.GetID() % 2 == 0;
@@ -189,13 +189,13 @@ template <>
 struct ValueProfile<Teacher> {
     static Teacher Read() {
         int id, date;
-        MyString first, middle, last, department;
+        std::string first, middle, last, department;
         ReadPersonInput(id, date, first, middle, last, department);
         return Teacher(id, first, middle, last, date, department);
     }
     static Teacher Map(const Teacher& value) {
         return Teacher(value.GetID(), value.GetFirstName(), value.GetMiddleName(), value.GetLastName(),
-                       value.GetBirthDate(), value.GetDepartment() + MyString("!"));
+                       value.GetBirthDate(), value.GetDepartment() + std::string("!"));
     }
     static bool Where(const Teacher& value) {
         return value.GetID() % 2 == 0;

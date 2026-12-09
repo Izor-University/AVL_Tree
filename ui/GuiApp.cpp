@@ -14,7 +14,7 @@ struct WindowData {
     GuiModel<int> integers;
     GuiModel<double> reals;
     GuiModel<Complex> complex;
-    GuiModel<MyString> strings;
+    GuiModel<std::string> strings;
     GuiModel<FunctionValue> functions;
     GuiModel<Student> students;
     GuiModel<Teacher> teachers;
@@ -38,7 +38,7 @@ int Selected(HWND combo) {
     return static_cast<int>(SendMessageW(combo, CB_GETCURSEL, 0, 0));
 }
 
-MyString ReadText(HWND control) {
+std::string ReadText(HWND control) {
     int length = GetWindowTextLengthW(control);
     DynamicArray<wchar_t> wide(length + 1);
     GetWindowTextW(control, &wide[0], length + 1);
@@ -46,7 +46,7 @@ MyString ReadText(HWND control) {
     if (bytes <= 0) throw std::runtime_error("Cannot convert input to UTF-8");
     DynamicArray<char> utf8(bytes);
     WideCharToMultiByte(CP_UTF8, 0, &wide[0], -1, &utf8[0], bytes, nullptr, nullptr);
-    return MyString(&utf8[0]);
+    return std::string(&utf8[0]);
 }
 
 void SetUtf8Text(HWND control, const char* text) {
@@ -101,8 +101,8 @@ void UpdateHints(WindowData& data) {
     SetWindowTextW(data.hint, hint);
 }
 
-MyString Execute(WindowData& data, int collection, GuiAction action, TraversalOrder order,
-                 const MyString fields[], const MyString& saved) {
+std::string Execute(WindowData& data, int collection, GuiAction action, TraversalOrder order,
+                 const std::string fields[], const std::string& saved) {
     switch (Selected(data.type)) {
     case 0: return data.integers.Execute(collection, action, order, fields, saved);
     case 1: return data.reals.Execute(collection, action, order, fields, saved);
@@ -117,25 +117,25 @@ MyString Execute(WindowData& data, int collection, GuiAction action, TraversalOr
 
 void RunAction(WindowData& data) {
     try {
-        MyString fields[6];
+        std::string fields[6];
         for (int i = 0; i < 6; ++i) fields[i] = ReadText(data.fields[i]);
         GuiAction action = static_cast<GuiAction>(Selected(data.action));
         TraversalOrder order = static_cast<TraversalOrder>(Selected(data.order) + 1);
-        MyString result = Execute(data, Selected(data.collection), action, order, fields, ReadText(data.saved));
+        std::string result = Execute(data, Selected(data.collection), action, order, fields, ReadText(data.saved));
         if (action == GuiAction::Save || action == GuiAction::SaveTraversal) {
-            SetUtf8Text(data.saved, result.CStr());
+            SetUtf8Text(data.saved, result.c_str());
             SetWindowTextW(data.result, L"Представление готово. Его можно скопировать из поля выше.");
         } else {
-            SetUtf8Text(data.result, result.CStr());
+            SetUtf8Text(data.result, result.c_str());
         }
     } catch (const Exception& error) {
-        StringOutput message;
+        std::ostringstream message;
         message << "Ошибка: " << error.GetMessage();
-        SetUtf8Text(data.result, message.GetText().CStr());
+        SetUtf8Text(data.result, message.str().c_str());
     } catch (const std::exception& error) {
-        StringOutput message;
+        std::ostringstream message;
         message << "Ошибка: " << error.what();
-        SetUtf8Text(data.result, message.GetText().CStr());
+        SetUtf8Text(data.result, message.str().c_str());
     }
 }
 

@@ -230,14 +230,14 @@ TEST(AvlTests, RepeatedRemovalOfRootKeepsInvariants) {
 }
 
 TEST(AvlTests, ExcessiveSerializedDepthIsRejected) {
-    StringOutput output;
+    std::ostringstream output;
     for (int i = 0; i < 70; ++i) {
-        StringOutput number;
+        std::ostringstream number;
         number << i;
         output << "N ";
-        WriteValue(output, number.GetText());
+        WriteValue(output, number.str());
         output << "# ";
     }
     output << "# ";
-    EXPECT_THROW(AVLTree<int>::Deserialize(output.GetText()), std::invalid_argument);
+    EXPECT_THROW(AVLTree<int>::Deserialize(output.str()), std::invalid_argument);
 }

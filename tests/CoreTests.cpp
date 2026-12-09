@@ -1,6 +1,5 @@
 #include "DynamicArray.hpp"
 #include "MyStack.hpp"
-#include "MyString.hpp"
 #include <gtest/gtest.h>
 #include <memory>
 #include <utility>
@@ -45,18 +44,4 @@ TEST(CoreTests, ArrayEnumeratorAndStack) {
     EXPECT_EQ(stack.Top(), 6);
     stack.Pop();
     EXPECT_EQ(stack.Top(), 5);
-}
-
-TEST(CoreTests, StringCopiesMovesAndKeepsSpaces) {
-    MyString first(" Hello world ");
-    MyString copy = first;
-    copy.Append('!');
-    EXPECT_TRUE(first == MyString(" Hello world "));
-    EXPECT_TRUE(copy == MyString(" Hello world !"));
-    EXPECT_TRUE((first + MyString("x")) == MyString(" Hello world x"));
-    MyString moved(std::move(copy));
-    EXPECT_TRUE(moved == MyString(" Hello world !"));
-    EXPECT_TRUE(copy.IsEmpty());
-    copy.Append('a');
-    EXPECT_TRUE(copy == MyString("a"));
 }

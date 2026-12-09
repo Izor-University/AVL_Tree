@@ -13,7 +13,7 @@ function(EnableWarnings target)
     endif()
 endfunction()
 
-add_library(LabCore STATIC core/MyString.cpp core/Serialization.cpp)
+add_library(LabCore STATIC core/Serialization.cpp)
 target_include_directories(LabCore PUBLIC core interfaces domain tree container ui)
 EnableWarnings(LabCore)
 
