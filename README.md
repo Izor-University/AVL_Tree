@@ -12,10 +12,19 @@ interfaces/  ICollection, IEnumerable, IEnumerator из LAB2
 domain/      Complex, Person, Student, Teacher, указатели на функции
 tree/        AVLTree.hpp и AVLTree.tpp
 container/   множество Set на АВЛ-дереве
-ui/          консольное приложение
+ui/          консольное и графическое приложения
 benchmark/   измерение времени и запись CSV
 tests/       тесты Google Test
+docs/        описание коллекций, форматов, интерфейсов и проверки
 ```
+
+## Документация
+
+- [Дизайн: постановка задачи, архитектура и требования](design.md).
+- [Дерево, множество и операции](docs/Collections.md).
+- [Сериализация и текстовые форматы](docs/Serialization.md).
+- [Интерфейсы, перечисление и владение](docs/Interfaces.md).
+- [Тесты и методика замеров](docs/Testing.md).
 
 Файлы `AvlRandomResults.csv` и `AvlSortedResults.csv` содержат данные замеров; изображения `AvlRandomGraph.png` и `AvlSortedGraph.png` показывают результаты на графиках.
 
